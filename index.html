@@ -1,98 +1,115 @@
 <!DOCTYPE html>
-<html lang="th" class="scroll-smooth">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NAWAT | OFFICIAL MIDDLEMAN</title>
-  <script src="https://tailwindcss.com"></script>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Kanit', sans-serif; background-color: #03060c; color: white; }
-    .font-digital { font-family: 'Orbitron', sans-serif; }
-    .neon-card {
-      background: linear-gradient(180deg, rgba(11, 18, 34, 0.9) 0%, rgba(6, 11, 22, 0.95) 100%);
-      border: 1px solid rgba(30, 64, 175, 0.45);
-      box-shadow: 0 0 18px rgba(37, 99, 235, 0.12), inset 0 0 12px rgba(37, 99, 235, 0.05);
-    }
-    .neon-glow-text {
-      text-shadow: 0 0 12px rgba(59, 130, 246, 0.9), 0 0 28px rgba(37, 99, 235, 0.7);
-    }
-    .red-card {
-      background: rgba(35, 10, 15, 0.65);
-      border: 1px solid rgba(220, 38, 38, 0.5);
-      box-shadow: 0 0 15px rgba(220, 38, 38, 0.15);
-    }
-    .green-card {
-      background: rgba(6, 40, 28, 0.75);
-      border: 1px solid rgba(16, 185, 129, 0.6);
-      box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body { font-family: 'Kanit', sans-serif; background-color: #03060c; color: #ffffff; padding-bottom: 60px; line-height: 1.5; }
+    
+    /* แถบเมนู */
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(3, 6, 12, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(30, 64, 175, 0.4); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    nav a { color: #d1d5db; text-decoration: none; margin-left: 12px; }
+    nav a.logo { color: #22d3ee; font-weight: 700; margin-left: 0; letter-spacing: 1px; }
+
+    /* ส่วนหัวเว็บและรูปพื้นหลัง */
+    header { text-align: center; padding: 55px 16px 60px; background: linear-gradient(to bottom, rgba(3,6,12,0.45), rgba(3,6,12,0.9) 75%, #03060c), url('IMG_20260415_051815_Original.jpeg') center/cover no-repeat; }
+    .badge { display: inline-block; padding: 4px 14px; border-radius: 99px; font-size: 11px; font-weight: 600; letter-spacing: 2px; border: 1px solid rgba(6, 182, 212, 0.45); color: #67e8f9; background: rgba(23, 37, 84, 0.65); margin-bottom: 14px; }
+    h1 { font-size: 38px; font-weight: 700; text-shadow: 0 0 12px rgba(59, 130, 246, 0.9), 0 0 28px rgba(37, 99, 235, 0.7); margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: #d1d5db; margin-bottom: 28px; }
+    
+    /* กล่องนาฬิกา */
+    .clock-box { display: inline-block; background: rgba(11, 18, 34, 0.9); border: 1px solid rgba(59, 130, 246, 0.45); border-radius: 16px; padding: 18px 28px; box-shadow: 0 0 20px rgba(37, 99, 235, 0.15); }
+    .clock-label { font-size: 11px; color: #22d3ee; letter-spacing: 3px; margin-bottom: 4px; }
+    #clock { font-size: 32px; font-weight: 700; letter-spacing: 3px; text-shadow: 0 0 12px rgba(59, 130, 246, 0.9); }
+    #date { font-size: 12px; color: #9ca3af; margin-top: 6px; }
+
+    /* โครงสร้างหลัก */
+    main { max-width: 440px; margin: 0 auto; padding: 0 16px; }
+    section { margin-top: 42px; }
+    h2 { font-size: 20px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    h2 span { font-size: 13px; color: #22d3ee; }
+
+    /* การ์ดและปุ่ม */
+    .card { background: linear-gradient(180deg, rgba(11, 18, 34, 0.92) 0%, rgba(6, 11, 22, 0.96) 100%); border: 1px solid rgba(30, 64, 175, 0.45); border-radius: 12px; padding: 14px; margin-bottom: 10px; font-size: 14px; box-shadow: 0 0 15px rgba(37, 99, 235, 0.1); }
+    .btn-copy { width: 100%; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(59, 130, 246, 0.5); color: #ffffff; padding: 12px; border-radius: 12px; font-family: 'Kanit', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 12px; }
+    .btn-copy:active { transform: scale(0.98); background: rgba(30, 58, 138, 0.6); }
+
+    .red-card { background: rgba(45, 10, 15, 0.7); border: 1px solid rgba(220, 38, 38, 0.55); border-radius: 12px; padding: 14px; margin-bottom: 10px; font-size: 14px; }
+    .green-card { background: rgba(6, 45, 30, 0.8); border: 1px solid rgba(16, 185, 129, 0.6); border-radius: 12px; padding: 14px; text-align: center; font-weight: 700; color: #6ee7b7; font-size: 14px; margin-bottom: 10px; }
+    
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; font-weight: 600; }
+    ul { list-style: none; padding-left: 4px; margin-top: 8px; }
+    ul li { margin-bottom: 6px; color: #e5e7eb; }
+
+    /* รายการข้อ 1-10 */
+    .step-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(30, 64, 175, 0.3); }
+    .step-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .step-num { min-width: 24px; height: 24px; border-radius: 6px; background: #172554; border: 1px solid rgba(6, 182, 212, 0.5); color: #22d3ee; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+
+    /* ช่องทางโอน */
+    .bank-box { background: #060b16; border: 1px solid rgba(30, 64, 175, 0.5); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .bank-num { font-size: 22px; font-weight: 700; letter-spacing: 1.5px; margin: 4px 0 10px; }
+    .fee-row { display: flex; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid rgba(30, 64, 175, 0.3); font-weight: 600; font-size: 14px; }
+    .fee-row:last-child { border-bottom: none; }
+
+    footer { text-align: center; margin-top: 36px; }
+    .credit-link { display: block; background: rgba(11, 18, 34, 0.9); border: 1px solid rgba(30, 64, 175, 0.45); border-radius: 12px; padding: 12px; color: #d1d5db; font-size: 12px; text-decoration: none; word-break: break-all; margin: 10px 0 16px; }
   </style>
 </head>
-<body class="pb-14">
+<body>
 
-  <nav class="sticky top-0 z-50 bg-[#03060c]/90 backdrop-blur-md border-b border-blue-900/40 px-4 py-3 flex justify-between items-center text-xs sm:text-sm">
-    <a href="#" class="font-bold text-cyan-400 tracking-wider flex items-center gap-1">⚡ <span>NAWAT</span></a>
-    <div class="space-x-3 text-gray-300 font-medium">
-      <a href="#rules" class="hover:text-cyan-400 transition">กฎกลาง</a>
-      <a href="#check" class="hover:text-cyan-400 transition">กฎการเช็ค</a>
-      <a href="#fee" class="hover:text-cyan-400 transition">ค่ากลาง</a>
-      <a href="#bank" class="hover:text-cyan-400 transition">ช่องทางโอน</a>
+  <nav>
+    <a href="#" class="logo">⚡ NAWAT</a>
+    <div>
+      <a href="#rules">กฎกลาง</a>
+      <a href="#check">กฎการเช็ค</a>
+      <a href="#fee">ค่ากลาง</a>
+      <a href="#bank">ช่องทางโอน</a>
     </div>
   </nav>
 
-  <header class="relative text-center pt-14 pb-16 px-4 bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(3,6,12,0.45), rgba(3,6,12,0.88) 75%, #03060c), url('IMG_20260415_051815_Original.jpeg');">
-    <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-[11px] font-semibold tracking-widest border border-cyan-500/40 text-cyan-300 bg-blue-950/60 mb-4 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-      ⚡ OFFICIAL MIDDLEMAN
-    </div>
-    
-    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-wide neon-glow-text mb-3 leading-tight">
-      🔥 NAWAT 🔥
-    </h1>
-    <p class="text-sm text-gray-300 mb-8 font-light">กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
-    
-    <div class="inline-block neon-card rounded-2xl px-7 py-5 border-blue-500/40">
-      <div class="text-[11px] text-cyan-400 tracking-[0.25em] mb-1.5">เวลาปัจจุบัน</div>
-      <div id="clock" class="font-digital text-3xl sm:text-4xl font-bold tracking-widest text-white neon-glow-text">00:00:00</div>
-      <div id="date" class="text-xs text-gray-400 mt-2">กำลังโหลดวันที่...</div>
+  <header>
+    <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
+    <h1>🔥 NAWAT 🔥</h1>
+    <p class="subtitle">กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
+    <div class="clock-box">
+      <div class="clock-label">เวลาปัจจุบัน</div>
+      <div id="clock">00:00:00</div>
+      <div id="date">กำลังโหลดวันที่...</div>
     </div>
   </header>
 
-  <main class="max-w-md mx-auto px-4 space-y-12">
-
-    <section id="rules" class="space-y-3.5">
-      <h2 class="text-xl font-bold flex items-center gap-2">
-        <span class="font-digital text-xs text-cyan-400">02</span>
-        <span>กฎกลาง</span>
-      </h2>
-      
-      <button onclick="copyText('rules-list')" class="w-full py-3 rounded-xl neon-card hover:border-cyan-400/60 text-sm font-medium flex items-center justify-center gap-2 transition active:scale-95">
-        📋 คัดลอกกฎทั้งหมด
-      </button>
-
-      <div id="rules-list" class="space-y-2.5 text-sm leading-relaxed">
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ตั้งชื่อกลุ่มแล้วยก หัก5 คนยก</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ค้าน เรื่องละ30นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง3นาทีไม่ค้านโอน</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้นน‼️</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ❗ ❗</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ❗ ❗</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปลับแพ้</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ค้านละเช็คไม่ได้❌</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>สกิลปล่อยว่างไม่หัก</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ไม่นับแบนหมก แบนเวล</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>สร้างผิดไม่หัก</span></div>
-        <div class="neon-card p-3.5 rounded-xl flex items-start gap-2.5"><span>✅</span><span>ไม่นับ 1เกม1ค้าน</span></div>
+  <main>
+    <!-- 02 กฎกลาง -->
+    <section id="rules">
+      <h2><span>02</span> กฎกลาง</h2>
+      <button class="btn-copy" onclick="copyText('rules-list')">📋 คัดลอกกฎทั้งหมด</button>
+      <div id="rules-list">
+        <div class="card">✅ ตั้งชื่อกลุ่มแล้วยก หัก5 คนยก</div>
+        <div class="card">✅ ค้าน เรื่องละ30นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
+        <div class="card">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง3นาทีไม่ค้านโอน</div>
+        <div class="card">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้นน‼️</div>
+        <div class="card">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
+        <div class="card">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
+        <div class="card">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ❗ ❗</div>
+        <div class="card">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ❗ ❗</div>
+        <div class="card">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
+        <div class="card">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปลับแพ้</div>
+        <div class="card">✅ ค้านละเช็คไม่ได้❌</div>
+        <div class="card">✅ 7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
+        <div class="card">✅ สกิลปล่อยว่างไม่หัก</div>
+        <div class="card">✅ ไม่นับแบนหมก แบนเวล</div>
+        <div class="card">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div>
+        <div class="card">✅ สร้างผิดไม่หัก</div>
+        <div class="card">✅ ไม่นับ 1เกม1ค้าน</div>
       </div>
 
-      <div class="neon-card p-4 rounded-xl space-y-2.5 text-sm border-purple-500/30">
-        <div class="font-bold text-base flex items-center gap-2">✅ ย้อนที่นับ</div>
-        <ul class="space-y-1.5 text-gray-200 pl-1">
+      <div class="card">
+        <div style="font-weight:700; font-size:15px;">✅ ย้อนที่นับ</div>
+        <ul>
           <li>🍒 ย้อนติดประวัติเฟส</li>
           <li>🍒 ย้อนติดสลิป</li>
           <li>🍒 ย้อนติดแชท</li>
@@ -101,58 +118,51 @@
         </ul>
       </div>
 
-      <div class="red-card p-4 rounded-xl space-y-1.5 text-sm">
-        <div class="font-bold text-red-400">กฎห้าม 📌</div>
-        <div class="text-gray-200">ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5</div>
+      <div class="red-card">
+        <div style="font-weight:700; color:#f87171;">กฎห้าม 📌</div>
+        <div>ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5</div>
       </div>
 
-      <div class="red-card p-3.5 rounded-xl text-center font-bold text-sm text-amber-200">
+      <div class="red-card" style="text-align:center; font-weight:700; color:#fde68a;">
         👉 ค่ากลางหัก5วินทุกกรณี 👈
       </div>
 
-      <div class="grid grid-cols-2 gap-3 text-center text-sm font-semibold">
-        <div class="neon-card py-3 px-2 rounded-xl">ไม่ปักไม่นับ 📌</div>
-        <div class="neon-card py-3 px-2 rounded-xl">จบค้านทันที ✅</div>
+      <div class="grid-2">
+        <div class="card">ไม่ปักไม่นับ 📌</div>
+        <div class="card">จบค้านทันที ✅</div>
       </div>
     </section>
 
-    <section id="check" class="space-y-3.5">
-      <h2 class="text-xl font-bold flex items-center gap-2">
-        <span class="font-digital text-xs text-cyan-400">03</span>
-        <span>กฎการเช็ค</span>
-      </h2>
+    <!-- 03 กฎการเช็ค -->
+    <section id="check">
+      <h2><span>03</span> กฎการเช็ค</h2>
+      <button class="btn-copy" onclick="copyText('check-list')">📋 คัดลอกกฎการเช็ค</button>
+      <div id="check-list" class="card">
+        <div class="step-item"><div class="step-num">1</div><div>คนค้านเริ่มโทร คนโดนเช็คต้องแชร์ต่อภายใน 2 นาทีไม่แชร์ปรับแพ้</div></div>
+        <div class="step-item"><div class="step-num">2</div><div>จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น(ไม่พิมพ์ไม่ปรับ)</div></div>
+        <div class="step-item"><div class="step-num">3</div><div>คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</div></div>
+        <div class="step-item"><div class="step-num">4</div><div>คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</div></div>
+        <div class="step-item"><div class="step-num">5</div><div>จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</div></div>
+        <div class="step-item"><div class="step-num">6</div><div>จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</div></div>
+        <div class="step-item"><div class="step-num">7</div><div>เช็คในสายเท่านั้นสายมีปัญหาย้ายไปดิส</div></div>
+        <div class="step-item"><div class="step-num">8</div><div>ชวนคุยนอกเรื่องไม่เช็คแล้ว</div></div>
+        <div class="step-item"><div class="step-num">9</div><div>เช็คได้ 1 รอบไม่เกิน 30 นาที</div></div>
+        <div class="step-item"><div class="step-num">10</div><div>ถ้าเจอไฟล์ปรับแพ้ทุกกรณี/ ถ้าข้างในไฟล์เปล่าไม่ปรับ</div></div>
+      </div>
+    </section>
 
-      <button onclick="copyText('check-list')" class="w-full py-3 rounded-xl neon-card hover:border-cyan-400/60 text-sm font-medium flex items-center justify-center gap-2 transition active:scale-95">
-        📋 คัดลอกกฎการเช็ค
-      </button>
+    <!-- 04 ค่ากลาง -->
+    <section id="fee">
+      <h2><span>04</span> ค่ากลาง</h2>
+      <div class="card" style="text-align:center; font-size:22px; font-weight:700; padding:22px;">
+        📍 ค่ากลาง 5 บาท 📍
+      </div>
+    </section>
 
-      <div id="check-list" class="neon-card p-4 rounded-2xl divide-y divide-blue-900/40 text-sm">
-        <div class="py-3 flex items-start gap-3">
-          <span class="w-6 h-6 rounded-md bg-blue-950 border border-cyan-500/40 text-cyan-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-          <span>คนค้านเริ่มโทร คนโดนเช็คต้องแชร์ต่อภายใน 2 นาทีไม่แชร์ปรับแพ้</span>
-        </div>
-        <div class="py-3 flex items-start gap-3">
-          <span class="w-6 h-6 rounded-md bg-blue-950 border border-cyan-500/40 text-cyan-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-          <span>จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น(ไม่พิมพ์ไม่ปรับ)</span>
-        </div>
-        <div class="py-3 flex items-start gap-3">
-          <span class="w-6 h-6 rounded-md bg-blue-950 border border-cyan-500/40 text-cyan-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-          <span>คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</span>
-        </div>
-        <div class="py-3 flex items-start gap-3">
-          <span class="w-6 h-6 rounded-md bg-blue-950 border border-cyan-500/40 text-cyan-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
-          <span>คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</span>
-        </div>
-        <div class="py-3 flex items-start gap-3">
-          <span class="w-6 h-6 rounded-md bg-blue-950 border border-cyan-500/40 text-cyan-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
-          <span>จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</span>
-        </div>
-        <div class="py-3 flex items-start gap-3">
-          <span class="w-6 h-6 rounded-md bg-blue-950 border border-cyan-500/40 text-cyan-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">6</span>
-          <span>จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</span>
-        </div>
-        <div class="py-3 flex items-start gap-3">
-          <span class="w-6 h-6 rounded-md bg-blue-950 border border-cyan-500/40 text-cyan-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">7</span>
-          <span>เช็คในสายเท่านั้นสายมีปัญหาย้ายไปดิส</span>
-        </div>
-        <div class="py-3 flex items-start gap-3">
+    <!-- 05 ช่องทางโอน -->
+    <section id="bank">
+      <h2><span>05</span> ช่องทางโอน</h2>
+      <div class="card">
+        <div class="bank-box">
+          <div style="font-size:12px; color:#9ca3af;">💳 TrueMoney Wallet</div>
+          <div id="wallet-num" class="bank-num">0971402065</div>
