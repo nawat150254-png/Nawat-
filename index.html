@@ -1,1 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAWAT | กฎกลาง ค่ากลาง ช่องทางโอน</title>
 
+  <link href="https://googleapis.com" rel="stylesheet">
+      <meta property="og:type" content="website" />
+    <meta property="og:title" content="NAWAT | กฎกลาง ค่ากลาง ช่องทางโอน" />
+  <meta property="og:description" content="กฎกลาง ค่ากลาง ช่องทางโอน" />
+     <meta property="og:image" content="https://i.postimg.cc/qMSvLBBP/IMG-1558.jpg" />
+
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body { font-family: 'Kanit', sans-serif; background: #03060c; color: #fff; padding-bottom: 50px; line-height: 1.5; }
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(3,6,12,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #1e3a8a; padding: 12px 16px; display: flex; justify-content: space-between; font-size: 13px; }
+    nav a { color: #d1d5db; text-decoration: none; margin-left: 10px; }
+    nav a.logo { color: #22d3ee; font-weight: 700; margin: 0; }
+    header { text-align: center; padding: 50px 16px; background: linear-gradient(to bottom, rgba(3,6,12,.45), #03060c 90%), url('IMG_20260415_051815_Original.jpeg') center/cover; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 11px; border: 1px solid #06b6d4; color: #67e8f9; background: rgba(23,37,84,.7); margin-bottom: 12px; }
+    h1 { font-size: 36px; text-shadow: 0 0 15px #2563eb; margin-bottom: 6px; }
+    .clock-box { display: inline-block; background: #0b1222; border: 1px solid #2563eb; border-radius: 14px; padding: 14px 24px; margin-top: 20px; }
+    #clock { font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+    main { max-width: 440px; margin: 0 auto; padding: 0 16px; }
+    section { margin-top: 36px; }
+    h2 { font-size: 19px; margin-bottom: 12px; }
+    h2 span { font-size: 13px; color: #22d3ee; margin-right: 6px; }
+    .card { background: #0b1222; border: 1px solid rgba(30,64,175,.5); border-radius: 12px; padding: 13px; margin-bottom: 9px; font-size: 14px; }
+    .btn { width: 100%; background: #0f172a; border: 1px solid #3b82f6; color: #fff; padding: 11px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
+    .red { background: rgba(45,10,15,.75); border: 1px solid #dc2626; border-radius: 12px; padding: 13px; margin-bottom: 9px; font-size: 14px; }
+    .green { background: rgba(6,45,30,.85); border: 1px solid #10b981; border-radius: 12px; padding: 13px; text-align: center; font-weight: 700; color: #6ee7b7; margin: 10px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; text-align: center; font-weight: 600; }
+    .step { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(30,64,175,.3); }
+    .step:last-child { border: none; }
+    .num { min-width: 22px; height: 22px; border-radius: 5px; background: #172554; color: #22d3ee; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .bank-box { background: #060b16; border: 1px solid #1e3a8a; border-radius: 10px; padding: 13px; margin-bottom: 10px; }
+    .bank-num { font-size: 22px; font-weight: 700; letter-spacing: 1px; margin: 4px 0 8px; }
+    .fee-row { display: flex; justify-content: space-between; padding: 9px 4px; border-bottom: 1px solid rgba(30,64,175,.3); font-weight: 600; font-size: 14px; }
+    .fee-row:last-child { border: none; }
+    footer { text-align: center; margin-top: 32px; font-size: 12px; }
+    .credit { display: block; background: #0b1222; border: 1px solid #1e3a8a; border-radius: 10px; padding: 11px; color: #d1d5db; text-decoration: none; word-break: break-all; margin: 8px 0 14px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="logo">⚡ NAWAT</a>
+    <div><a href="#rules">กฎกลาง</a><a href="#check">กฎเช็ค</a><a href="#fee">ค่ากลาง</a><a href="#bank">ช่องทางโอน</a></div>
+  </nav>
+
+  <header>
+    <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
+    <h1>🔥 NAWAT 🔥</h1>
+    <p style="font-size:14px; color:#d1d5db;">กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
+    <div class="clock-box">
+      <div style="font-size:11px; color:#22d3ee; letter-spacing:2px;">เวลาปัจจุบัน</div>
+      <div id="clock">00:00:00</div>
+      <div id="date" style="font-size:12px; color:#9ca3af; margin-top:4px;">กำลังโหลด...</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="rules">
+      <h2><span>02</span>กฎกลาง</h2>
+      <button class="btn" onclick="copyText('rules-list')">📋 คัดลอกกฎทั้งหมด</button>
+      <div id="rules-list">
+        <div class="card">✅ ตั้งชื่อกลุ่มแล้วยก หัก5 คนยก</div>
+        <div class="card">✅ ค้าน เรื่องละ30นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
+        <div class="card">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง3นาทีไม่ค้านโอน</div>
+        <div class="card">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้นน‼️</div>
+        <div class="card">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
+        <div class="card">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
+        <div class="card">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ❗ ❗</div>
+        <div class="card">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ❗ ❗</div>
+        <div class="card">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
+        <div class="card">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปลับแพ้</div>
+        <div class="card">✅ ค้านละเช็คไม่ได้❌</div>
+        <div class="card">✅ 7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
+        <div class="card">✅ สกิลปล่อยว่างไม่หัก</div>
+        <div class="card">✅ ไม่นับแบนหมก แบนเวล</div>
+        <div class="card">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div>
+        <div class="card">✅ สร้างผิดไม่หัก</div>
+        <div class="card">✅ ไม่นับ 1เกม1ค้าน</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:6px;">✅ ย้อนที่นับ</div>
+        <div>🍒 ย้อนติดประวัติเฟส<br>🍒 ย้อนติดสลิป<br>🍒 ย้อนติดแชท<br>🍒 อัดช็อตยิง<br>🍒 อัดคลิปปัดเกมเข้าเพสโตและอัดช็อตยิง</div>
+      </div>
+      <div class="red"><b style="color:#f87171;">กฎห้าม 📌</b><br>ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5</div>
+      <div class="red" style="text-align:center; font-weight:700; color:#fde68a;">👉 ค่ากลางหัก5วินทุกกรณี 👈</div>
+      <div class="grid-2"><div class="card">ไม่ปักไม่นับ 📌</div><div class="card">จบค้านทันที ✅</div></div>
+    </section>
+
+    <section id="check">
+      <h2><span>03</span>กฎการเช็ค</h2>
+      <button class="btn" onclick="copyText('check-list')">📋 คัดลอกกฎการเช็ค</button>
+      <div id="check-list" class="card">
+        <div class="step"><div class="num">1</div><div>คนค้านเริ่มโทร คนโดนเช็คต้องแชร์ต่อภายใน 2 นาทีไม่แชร์ปรับแพ้</div></div>
+        <div class="step"><div class="num">2</div><div>จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น(ไม่พิมพ์ไม่ปรับ)</div></div>
+        <div class="step"><div class="num">3</div><div>คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</div></div>
+        <div class="step"><div class="num">4</div><div>คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</div></div>
+        <div class="step"><div class="num">5</div><div>จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</div></div>
+        <div class="step"><div class="num">6</div><div>จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</div></div>
+        <div class="step"><div class="num">7</div><div>เช็คในสายเท่านั้นสายมีปัญหาย้ายไปดิส</div></div>
+        <div class="step"><div class="num">8</div><div>ชวนคุยนอกเรื่องไม่เช็คแล้ว</div></div>
+        <div class="step"><div class="num">9</div><div>เช็คได้ 1 รอบไม่เกิน 30 นาที</div></div>
+        <div class="step"><div class="num">10</div><div>ถ้าเจอไฟล์ปรับแพ้ทุกกรณี/ ถ้าข้างในไฟล์เปล่าไม่ปรับ</div></div>
+      </div>
+    </section>
+
+    <section id="fee">
+      <h2><span>04</span>ค่ากลาง</h2>
+      <div class="card" style="text-align:center; font-size:22px; font-weight:700; padding:20px;">📍 ค่ากลาง 5 บาท 📍</div>
+    </section>
+
+    <section id="bank">
+      <h2><span>05</span>ช่องทางโอน</h2>
+      <div class="card">
+        <div class="bank-box">
+          <div style="font-size:12px; color:#9ca3af;">💳 TrueMoney Wallet</div>
+          <div id="w-num" class="bank-num">0971402065</div>
+          <button class="btn" style="margin:0; padding:8px; font-size:13px;" onclick="copyText('w-num')">📋 คัดลอกเลข Wallet</button>
+        </div>
+
+        <div class="bank-box">
+          <div style="font-size:12px; color:#9ca3af;">🏦 ธนาคารกรุงไทย (Krungthai)</div>
+          <div id="b-num" class="bank-num">4410544071</div>
+          <button class="btn" style="margin:0; padding:8px; font-size:13px;" onclick="copyText('b-num')">📋 คัดลอกเลขบัญชีกรุงไทย</button>
+        </div>
+
+        <div class="green">ชื่อบช กรุงไทย/Wallet ✅ นวัฒน์ ด้วงกลาง ✅</div>
+        <div style="text-align:center; color:#fbcfe8; margin:8px 0;">🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖</div>
+        <div style="background:#060b16; border:1px solid #1e3a8a; border-radius:8px; padding:9px; text-align:center; font-size:12px;">กรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท</div>
+      </div>
+
+      <div class="card">
+        <div style="text-align:center; font-weight:700; color:#fde047; font-size:16px; margin-bottom:8px;">🟡 วอเลตค่าธรรมเนียมตามนี้คับ 🟡</div>
+        <div class="fee-row" style="color:#9ca3af; font-size:12px;"><span>ยอดโอน</span><span>ค่าธรรมเนียม</span></div>
+        <div class="fee-row"><span>📍 0-10</span><span style="color:#34d399;">ฟรีเนียม 📍</span></div>
+        <div class="fee-row"><span>🔴 11-40</span><span style="color:#22d3ee;">1บาท</span></div>
+        <div class="fee-row"><span>🔴 41-60</span><span style="color:#22d3ee;">2บาท</span></div>
+        <div class="fee-row"><span>🔴 61-80</span><span style="color:#22d3ee;">3บาท</span></div>
+        <div class="fee-row"><span>🔴 80++</span><span style="color:#22d3ee;">5บาท</span></div>
+      </div>
+
+      <div class="red" style="text-align:center; padding:16px;">
+        <div style="font-size:22px;">⚠️</div>
+        <b>🔴 เช็คเลขบัญชีกลางก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴</b>
+      </div>
+    </section>
+
+    <footer>
+    <footer>
+      <div style="font-weight:700; letter-spacing:3px; color:#22d3ee;">CREDIT</div>
+      <a href="https://facebook.com" target="_blank" class="credit">https://facebook.com</a>
+      <div style="color:#6b7280;">© NAWAT MIDDLEMAN</div>
+    </footer>
+  </main>
+
+  <script>
+    function updateClock() {
+      const n = new Date();
+      document.getElementById('clock').innerText = n.toLocaleTimeString('th-TH', { hour12: false });
+      document.getElementById('date').innerText = n.toLocaleDateString('th-TH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function copyText(id) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => alert('คัดลอกข้อมูลเรียบร้อยแล้ว ✅'));
+    }
+  </script>
+</body>
+</html>
