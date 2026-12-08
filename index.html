@@ -1,57 +1,82 @@
 <!DOCTYPE html>
-<html lang="th" prefix="og: https://ogp.me">
+<html lang="th">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NAWAT | กฎกลาง ค่ากลาง ช่องทางโอน</title>
-<meta property="og:site_name" content="NAWAT MIDDLEMAN">
+<meta name="description" content="กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vercel.app">
 <meta property="og:title" content="NAWAT | กฎกลาง ค่ากลาง ช่องทางโอน">
 <meta property="og:description" content="กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้">
 <meta property="og:image" content="https://vercel.app">
-<meta property="og:image:secure_url" content="https://vercel.app">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NAWAT MIDDLEMAN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vercel.app">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;font-family:'Prompt',sans-serif;background:#050811;color:#f8fafc;line-height:1.5}
-.nav{position:sticky;top:0;z-index:9;background:rgba(5,8,17,.92);border-bottom:1px solid #1e293b;padding:12px 16px}.nav-in{max-width:540px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
-.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;margin-left:10px}.nav a.b{color:#38bdf8;font-weight:700;font-size:16px;margin:0}
-.wrap{max-width:540px;margin:0 auto;padding:16px}.hero{text-align:center;padding:28px 18px;border-radius:16px;border:1px solid #1e293b;background:linear-gradient(rgba(5,8,17,.7),rgba(5,8,17,.9)),url('IMG_2277.PNG') center/cover;margin-bottom:20px}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:'Prompt',sans-serif;background:#050811;color:#f8fafc;line-height:1.5}
+.nav{position:sticky;top:0;z-index:9;background:rgba(5,8,17,.92);border-bottom:1px solid #1e293b;padding:12px 16px}
+.nav-in{max-width:540px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;margin-left:10px}
+.nav a.b{color:#38bdf8;font-weight:700;font-size:16px;margin:0}
+.wrap{max-width:540px;margin:0 auto;padding:16px}
+.hero{text-align:center;padding:28px 18px;border-radius:16px;border:1px solid #1e293b;background:linear-gradient(rgba(5,8,17,.7),rgba(5,8,17,.9)),url('./IMG_2277.PNG') center/cover no-repeat;margin-bottom:20px}
 .bdg{display:inline-block;padding:4px 14px;border-radius:99px;border:1px solid #0284c7;background:rgba(2,132,199,.15);color:#38bdf8;font-size:11px;font-weight:600}
-.clk{background:rgba(9,17,34,.85);border:1px solid #1e3a8a;border-radius:12px;padding:14px;max-width:280px;margin:14px auto 0}.t{font-size:30px;font-weight:700;letter-spacing:2px}
-.sec{font-size:19px;font-weight:700;margin:26px 0 12px}.sec span{color:#38bdf8;font-size:15px;margin-right:6px}
-.btn{width:100%;background:#091122;border:1px solid #1e293b;color:#f8fafc;padding:12px;border-radius:10px;font-family:'Prompt',sans-serif;font-size:14px;cursor:pointer;margin-bottom:12px}.blue{border-color:#2563eb;background:rgba(37,99,235,.15)}
-.it,.cd,.pay{background:#0b1222;border:1px solid #1e293b;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px}.pay{background:#0f182d;border-color:#2563eb;padding:16px}
+.clk{background:rgba(9,17,34,.85);border:1px solid #1e3a8a;border-radius:12px;padding:14px;max-width:280px;margin:14px auto 0}
+.t{font-size:30px;font-weight:700;letter-spacing:2px}
+.sec{font-size:19px;font-weight:700;margin:26px 0 12px}
+.sec span{color:#38bdf8;font-size:15px;margin-right:6px}
+.btn{width:100%;background:#091122;border:1px solid #1e293b;color:#f8fafc;padding:12px;border-radius:10px;font-family:'Prompt',sans-serif;font-size:14px;cursor:pointer;margin-bottom:12px}
+.blue{border-color:#2563eb;background:rgba(37,99,235,.15)}
+.it,.cd,.pay{background:#0b1222;border:1px solid #1e293b;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+.pay{background:#0f182d;border-color:#2563eb;padding:16px}
 .red{background:rgba(127,29,29,.3);border:1px solid #dc2626;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:14px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #1e293b;font-size:14px}.row:last-child{border:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #1e293b;font-size:14px}
+.row:last-child{border:none}
 .num{background:#1d4ed8;min-width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
-.pnum{font-size:24px;font-weight:700;letter-spacing:1.5px;margin:4px 0 12px}.grn{background:rgba(6,78,59,.35);border:1px solid #10b981;color:#6ee7b7;text-align:center;padding:12px;border-radius:10px;font-weight:600;margin-bottom:10px}
-.frow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e293b;font-size:14px}.frow:last-child{border:none}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#10b981;color:#050811;font-weight:600;padding:8px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.2s}.toast.show{opacity:1}
+.pnum{font-size:24px;font-weight:700;letter-spacing:1.5px;margin:4px 0 12px}
+.grn{background:rgba(6,78,59,.35);border:1px solid #10b981;color:#6ee7b7;text-align:center;padding:12px;border-radius:10px;font-weight:600;margin-bottom:10px}
+.frow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e293b;font-size:14px}
+.frow:last-child{border:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#10b981;color:#050811;font-weight:600;padding:8px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.2s}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
 <nav class="nav"><div class="nav-in"><a href="#" class="b">⚡ NAWAT</a><div><a href="#r">กฎกลาง</a><a href="#c">กฎเช็ค</a><a href="#f">ค่ากลาง</a><a href="#p">ช่องทางโอน</a></div></div></nav>
 <div class="wrap">
-  <div class="hero"><div class="bdg">⚡ OFFICIAL MIDDLEMAN</div><h1 style="margin:6px 0">🔥 NAWAT 🔥</h1><p style="margin:0;color:#cbd5e1;font-size:14px">กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
-    <div class="clk"><div style="font-size:12px;color:#94a3b8">เวลาปัจจุบัน</div><div class="t" id="clk">00:00:00</div><div style="font-size:12px;color:#94a3b8" id="dt">-</div></div>
+  <div class="hero">
+    <div class="bdg">⚡ OFFICIAL MIDDLEMAN</div>
+    <h1 style="margin:6px 0">🔥 NAWAT 🔥</h1>
+    <p style="margin:0;color:#cbd5e1;font-size:14px">กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
+    <div class="clk">
+      <div style="font-size:12px;color:#94a3b8">เวลาปัจจุบัน</div>
+      <div class="t" id="clk">00:00:00</div>
+      <div style="font-size:12px;color:#94a3b8" id="dt">-</div>
+    </div>
   </div>
+
   <div class="sec" id="r"><span>02</span>กฎกลาง</div>
   <button class="btn blue" onclick="cp('rl','คัดลอกกฎกลางแล้ว')">📋 คัดลอกกฎทั้งหมด</button>
   <div id="rl">
-    <div class="it">✅ ตั้งชื่อกลุ่มแล้วยก หัก5 คนยก</div><div class="it">✅ ค้าน เรื่องละ30นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
-    <div class="it">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง3นาทีไม่ค้านโอน</div><div class="it">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้น‼️</div>
-    <div class="it">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div><div class="it">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
-    <div class="it">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ‼️</div><div class="it">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ‼️</div>
-    <div class="it">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div><div class="it">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปรับแพ้</div>
-    <div class="it">✅ ค้านละเช็คไม่ได้❌</div><div class="it">✅ 7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
-    <div class="it">✅ สกิลปปล่อยว่างไม่หัก</div><div class="it">✅ ไม่นับแบนหมก แบนเวล</div>
-    <div class="it">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div><div class="it">✅ สร้างผิดไม่หัก</div>
+    <div class="it">✅ ตั้งชื่อกลุ่มแล้วยก หัก5 คนยก</div>
+    <div class="it">✅ ค้าน เรื่องละ30นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
+    <div class="it">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง3นาทีไม่ค้านโอน</div>
+    <div class="it">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้น‼️</div>
+    <div class="it">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
+    <div class="it">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
+    <div class="it">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ‼️</div>
+    <div class="it">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ‼️</div>
+    <div class="it">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
+    <div class="it">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปรับแพ้</div>
+    <div class="it">✅ ค้านละเช็คไม่ได้❌</div>
+    <div class="it">✅ 7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
+    <div class="it">✅ สกิลปปล่อยว่างไม่หัก</div>
+    <div class="it">✅ ไม่นับแบนหมก แบนเวล</div>
+    <div class="it">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div>
+    <div class="it">✅ สร้างผิดไม่หัก</div>
     <div class="it">✅ ย้อนทีนับ<br>🍒 ย้อนติดประวัติเฟส<br>🍒 ย้อนติดสลิป<br>🍒 ย้อนติดแชท<br>🍒 อัดช็อตยิง<br>🍒 อัดคลิปปัดเกมเข้าเพสโตและอัดช็อตยิง</div>
   </div>
   <div class="red"><b style="color:#fca5a5">กฎห้าม 📌</b><br>ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5</div>
@@ -92,8 +117,18 @@
     <div class="frow"><span>🔴 80++</span><span style="color:#38bdf8">5บาท</span></div>
   </div>
   <div class="red" style="text-align:center;padding:16px">⚠️<br>🔴 เช็คเลขบัญชีกลางก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴</div>
-  <div style="text-align:center;margin:24px 0"><div style="font-size:12px;color:#38bdf8;letter-spacing:2px;margin-bottom:8px">CREDIT</div><a href="https://facebook.com" class="it" style="display:block;color:#e2e8f0;text-decoration:none">https://facebook.com</a><div style="font-size:11px;color:#64748b;margin-top:10px">© NAWAT MIDDLEMAN</div></div>
+  <div style="text-align:center;margin:24px 0">
+    <div style="font-size:12px;color:#38bdf8;letter-spacing:2px;margin-bottom:8px">CREDIT</div>
+    <a href="https://facebook.com" class="it" style="display:block;color:#e2e8f0;text-decoration:none">https://facebook.com</a>
+    <div style="font-size:11px;color:#64748b;margin-top:10px">© NAWAT MIDDLEMAN</div>
+  </div>
 </div>
 <div class="toast" id="tst"></div>
 <script>
-setInterval(()=>{const n=new Date();document.getElementById('clk').textContent=n.toLocaleTimeString('th-TH',{hour12:false});document.getElementById('dt').textContent=n.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})},1000);
+function u(){const n=new Date();document.getElementById('clk').textContent=n.toLocaleTimeString('th-TH',{hour12:false});document.getElementById('dt').textContent=n.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+setInterval(u,1000);u();
+function tx(s,m){navigator.clipboard.writeText(s);const t=document.getElementById('tst');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function cp(id,m){tx(document.getElementById(id).innerText,m)}
+</script>
+</body>
+</html>
