@@ -181,4 +181,66 @@
             <div class="card"><span class="num-badge">4</span>คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</div>
             <div class="card"><span class="num-badge">5</span>จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</div>
             <div class="card"><span class="num-badge">6</span>จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</div>
-            <div class="card"><span class="num-badge">7</span>เช็ค เฟส เว็บพนัน ไลน์ เมสเซนเจอร์ เยเนติส</div>
+            <div class="card"><span class="num-badge">7</span>เช็ค เฟส เว็บพนัน ไลน์ เมสเซนเจอร์ เยเนติส</            <div class="card"><span class="num-badge">8</span>ชวนคุยนอกเรื่องไม่เช็คแล้ว</div>
+            <div class="card"><span class="num-badge">9</span>เช็คได้ 1 รอบไม่เกิน 30 นาที</div>
+            <div class="card"><span class="num-badge">10</span>ถ้าเจอไฟล์ปรับแพ้ทุกกรณี/ ถ้าข้างในไฟล์เปล่าไม่ปรับ</div>
+        </div>
+
+        <div id="fee" class="section-title"><span class="section-num">04</span> ค่ากลาง</div>
+        <div class="card" style="text-align: center; font-size: 1.25rem; font-weight: 700; padding: 20px;">📍 ค่ากลาง 5 บาท 📍</div>
+
+        <div id="payment" class="section-title"><span class="section-num">05</span> ช่องทางโอน</div>
+        <div class="card">
+            <div style="color: #94a3b8; font-size: 0.85rem;">💳 TrueMoney Wallet</div>
+            <div class="account-num" id="wallet-num">0971402065</div>
+            <button class="btn-copy" style="margin-bottom:0;" onclick="copyText('wallet-num', this)">📋 คัดลอกเลข Wallet</button>
+        </div>
+        <div class="card">
+            <div style="color: #94a3b8; font-size: 0.85rem;">🏦 ธนาคารกรุงไทย (Krungthai)</div>
+            <div class="account-num" id="bank-num">4410544071</div>
+            <button class="btn-copy" style="margin-bottom:0;" onclick="copyText('bank-num', this)">📋 คัดลอกเลขบัญชีกรุงไทย</button>
+        </div>
+
+        <div class="name-box">ชื่อบช กรุงไทย/Wallet ✅ นวัฒน์ ด้วงกลาง ✅</div>
+        <div class="note-text">🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖</div>
+        <div class="card" style="text-align: center; font-size: 0.85rem;">กรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท</div>
+
+        <div class="fee-table">
+            <div class="fee-header">🟡 วอเลตค่าธรรมเนียมตามนี้คับ 🟡</div>
+            <div class="fee-row" style="color: #94a3b8; font-size: 0.8rem;"><span>ยอดโอน</span><span>ค่าธรรมเนียม</span></div>
+            <div class="fee-row"><span>📍 0-10</span><span class="fee-val">ฟรีเนียม 📍</span></div>
+            <div class="fee-row"><span>🔴 11-40</span><span class="fee-val">1บาท</span></div>
+            <div class="fee-row"><span>🔴 41-60</span><span class="fee-val">2บาท</span></div>
+            <div class="fee-row"><span>🔴 61-80</span><span class="fee-val">3บาท</span></div>
+            <div class="fee-row"><span>🔴 80++</span><span class="fee-val">5บาท</span></div>
+        </div>
+
+        <div class="warning-box">⚠️<br>🔴 เช็คเลขบัญชีกลางก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴</div>
+
+        <div class="credit-section">
+            <div class="credit-label">CREDIT</div>
+            <a href="https://facebook.com" target="_blank" class="credit-link">https://facebook.com</a>
+        </div>
+        <div class="footer">© NAWAT MIDDLEMAN</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString('th-TH', { hour12: false });
+            document.getElementById('date').innerText = now.toLocaleDateString('th-TH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function copyText(elementId, btnElement) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btnElement.innerText;
+                btnElement.innerText = '✅ คัดลอกเรียบร้อยแล้ว!';
+                setTimeout(() => { btnElement.innerText = originalText; }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
