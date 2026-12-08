@@ -6,37 +6,37 @@
   <title>NAWAT - Official Middleman</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Prompt',sans-serif;scroll-behavior:smooth}
-    body{background:#060913;color:#f8fafc;line-height:1.6;padding-bottom:60px}
-    .nav{position:sticky;top:0;z-index:99;background:rgba(6,9,19,.95);border-bottom:1px solid #1b2640;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-    .logo{font-weight:700;color:#38bdf8;text-decoration:none}
-    .links{display:flex;gap:12px;font-size:.85rem}
-    .links a{color:#94a3b8;text-decoration:none}
-    .hero{text-align:center;padding:40px 16px 32px;background:radial-gradient(circle at top,rgba(56,189,248,.16),transparent 70%)}
-    .badge{display:inline-block;padding:4px 16px;border-radius:99px;border:1px solid #38bdf8;color:#38bdf8;font-size:.75rem;font-weight:600;margin-bottom:14px;background:rgba(56,189,248,.1)}
-    .hero h1{font-size:2.3rem;margin-bottom:6px;text-shadow:0 0 20px rgba(56,189,248,.3)}
-    .hero p{color:#94a3b8;font-size:.9rem;margin-bottom:22px}
-    .clock{background:#0c1222;border:1px solid #38bdf8;border-radius:16px;padding:16px;max-width:310px;margin:0 auto}
-    .clock-t{font-size:2.1rem;font-weight:700;letter-spacing:2px}
-    .clock-d{font-size:.85rem;color:#94a3b8}
-    .wrap{max-width:480px;margin:0 auto;padding:0 16px}
-    h2{margin:32px 0 12px;font-size:1.2rem;display:flex;gap:8px}
-    h2 span{color:#38bdf8}
-    .btn{width:100%;background:#0c1222;border:1px solid #38bdf8;color:#fff;padding:12px;border-radius:12px;font-size:.95rem;cursor:pointer;margin-bottom:12px}
-    .btn:active{transform:scale(.98)}
-    .list{display:flex;flex-direction:column;gap:10px}
-    .card{background:#0c1222;border:1px solid #1b2640;border-radius:12px;padding:12px 14px;font-size:.9rem}
-    .danger{background:rgba(127,29,29,.3);border:1px solid #b91c1c;border-radius:12px;padding:14px;margin-top:12px;font-size:.9rem}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;text-align:center}
-    .row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.9rem}
-    .row:last-child{border:none}
-    .num{background:rgba(56,189,248,.15);color:#38bdf8;min-width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
-    .pay-num{font-size:1.5rem;font-weight:700;margin:4px 0 12px}
-    .ok-box{background:rgba(6,78,59,.35);border:1px solid #10b981;border-radius:12px;padding:12px;text-align:center;font-weight:600;color:#6ee7b7;margin-bottom:10px}
-    .fee-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.9rem}
-    .fee-row:last-child{border:none}
-    #toast{visibility:hidden;background:#38bdf8;color:#060913;padding:10px 18px;border-radius:10px;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-weight:600;font-size:.9rem;z-index:999}
-    #toast.show{visibility:visible}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
+    body { background: #060913; color: #f8fafc; line-height: 1.6; padding-bottom: 60px; }
+    .nav { position: sticky; top: 0; z-index: 99; background: rgba(6, 9, 19, 0.95); border-bottom: 1px solid #1b2640; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 700; color: #38bdf8; text-decoration: none; }
+    .links { display: flex; gap: 12px; font-size: 0.85rem; }
+    .links a { color: #94a3b8; text-decoration: none; }
+    .hero { text-align: center; padding: 40px 16px 32px; background: radial-gradient(circle at top, rgba(56, 189, 248, 0.16), transparent 70%); }
+    .badge { display: inline-block; padding: 4px 16px; border-radius: 99px; border: 1px solid #38bdf8; color: #38bdf8; font-size: 0.75rem; font-weight: 600; margin-bottom: 14px; background: rgba(56, 189, 248, 0.1); }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 6px; text-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+    .hero p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 22px; }
+    .clock { background: #0c1222; border: 1px solid #38bdf8; border-radius: 16px; padding: 16px; max-width: 310px; margin: 0 auto; }
+    .clock-t { font-size: 2.1rem; font-weight: 700; letter-spacing: 2px; }
+    .clock-d { font-size: 0.85rem; color: #94a3b8; }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+    h2 { margin: 32px 0 12px; font-size: 1.2rem; display: flex; gap: 8px; }
+    h2 span { color: #38bdf8; }
+    .btn { width: 100%; background: #0c1222; border: 1px solid #38bdf8; color: #fff; padding: 12px; border-radius: 12px; font-size: 0.95rem; cursor: pointer; margin-bottom: 12px; }
+    .btn:active { transform: scale(0.98); }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .card { background: #0c1222; border: 1px solid #1b2640; border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; }
+    .danger { background: rgba(127, 29, 29, 0.3); border: 1px solid #b91c1c; border-radius: 12px; padding: 14px; margin-top: 12px; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; text-align: center; }
+    .row { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.9rem; }
+    .row:last-child { border: none; }
+    .num { background: rgba(56, 189, 248, 0.15); color: #38bdf8; min-width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+    .pay-num { font-size: 1.5rem; font-weight: 700; margin: 4px 0 12px; }
+    .ok-box { background: rgba(6, 78, 59, 0.35); border: 1px solid #10b981; border-radius: 12px; padding: 12px; text-align: center; font-weight: 600; color: #6ee7b7; margin-bottom: 10px; }
+    .fee-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.9rem; }
+    .fee-row:last-child { border: none; }
+    #toast { visibility: hidden; background: #38bdf8; color: #060913; padding: 10px 18px; border-radius: 10px; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 0.9rem; z-index: 999; }
+    #toast.show { visibility: visible; }
   </style>
 </head>
 <body>
@@ -52,7 +52,7 @@
     <h1>🔥 NAWAT 🔥</h1>
     <p>กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
     <div class="clock">
-      <div style="font-size:.8rem;color:#38bdf8">เวลาปัจจุบัน</div>
+      <div style="font-size: 0.8rem; color: #38bdf8;">เวลาปัจจุบัน</div>
       <div class="clock-t" id="ct">00:00:00</div>
       <div class="clock-d" id="cd">กำลังโหลดวันที่...</div>
     </div>
@@ -81,13 +81,12 @@
       <div class="card">✅ ย้อนทีนับ<br>🍒 ย้อนติดประวัติเฟส<br>🍒 ย้อนติดสลิป<br>🍒 ย้อนติดแชท<br>🍒 อัดช็อตยิง<br>🍒 อัดคลิปปัดเกมเข้าเพสโตและอัดช็อตยิง</div>
     </div>
 
-    <div class="danger"><b style="color:#f87171">กฎห้าม 📌</b><br>ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5</div>
-    <div class="danger" style="text-align:center;font-weight:600">👉 ค่ากลางหัก5วินทุกกรณี 👈</div>
+    <div class="danger"><b style="color: #f87171;">กฎห้าม 📌</b><br>ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5</div>
+    <div class="danger" style="text-align: center; font-weight: 600;">👉 ค่ากลางหัก5วินทุกกรณี 👈</div>
     <div class="grid">
       <div class="card">ไม่ปักไม่นับ 📌</div>
       <div class="card">จบค้านทันที ✅</div>
     </div>
-
     <h2 id="c"><span>03</span> กฎการเช็ค</h2>
     <button class="btn" onclick="cp('cl','คัดลอกกฎการเช็คแล้ว!')">📋 คัดลอกกฎการเช็ค</button>
     <div class="card" id="cl">
@@ -104,46 +103,63 @@
     </div>
 
     <h2 id="f"><span>04</span> ค่ากลาง</h2>
-    <div class="card" style="text-align:center;font-size:1.2rem;font-weight:700;padding:18px">📍 ค่ากลาง 5 บาท 📍</div>
+    <div class="card" style="text-align: center; font-size: 1.2rem; font-weight: 700; padding: 18px;">📍 ค่ากลาง 5 บาท 📍</div>
 
     <h2 id="p"><span>05</span> ช่องทางโอน</h2>
-    <div class="card" style="margin-bottom:12px">
-      <div style="font-size:.85rem;color:#94a3b8">💳 TrueMoney Wallet</div>
+    <div class="card" style="margin-bottom: 12px;">
+      <div style="font-size: 0.85rem; color: #94a3b8;">💳 TrueMoney Wallet</div>
       <div class="pay-num">0971402065</div>
-      <button class="btn" style="margin:0" onclick="cpTxt('0971402065','คัดลอกเลข Wallet แล้ว!')">📋 คัดลอกเลข Wallet</button>
+      <button class="btn" style="margin: 0;" onclick="cpTxt('0971402065','คัดลอกเลข Wallet แล้ว!')">📋 คัดลอกเลข Wallet</button>
     </div>
 
-    <div class="card" style="margin-bottom:12px">
-      <div style="font-size:.85rem;color:#94a3b8">🏦 ธนาคารกรุงไทย (Krungthai)</div>
+    <div class="card" style="margin-bottom: 12px;">
+      <div style="font-size: 0.85rem; color: #94a3b8;">🏦 ธนาคารกรุงไทย (Krungthai)</div>
       <div class="pay-num">4410544071</div>
-      <button class="btn" style="margin:0" onclick="cpTxt('4410544071','คัดลอกเลขบัญชีกรุงไทยแล้ว!')">📋 คัดลอกเลขบัญชีกรุงไทย</button>
+      <button class="btn" style="margin: 0;" onclick="cpTxt('4410544071','คัดลอกเลขบัญชีกรุงไทยแล้ว!')">📋 คัดลอกเลขบัญชีกรุงไทย</button>
     </div>
 
     <div class="ok-box">ชื่อบช กรุงไทย/Wallet ✅ นวัฒน์ ด้วงกลาง ✅</div>
-    <div style="text-align:center;color:#fde047;font-size:.9rem;margin-bottom:10px">🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖</div>
-    <div class="card" style="text-align:center;font-size:.85rem;color:#94a3b8;margin-bottom:14px">กรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท</div>
+    <div style="text-align: center; color: #fde047; font-size: 0.9rem; margin-bottom: 10px;">🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖</div>
+    <div class="card" style="text-align: center; font-size: 0.85rem; color: #94a3b8; margin-bottom: 14px;">กรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท</div>
 
-    <div class="card" style="margin-bottom:14px">
-      <div style="text-align:center;font-weight:600;color:#facc15;margin-bottom:10px">🟡 วอเลตค่าธรรมเนียมตามนี้คับ 🟡</div>
-      <div class="fee-row" style="color:#94a3b8;font-size:.85rem"><span>ยอดโอน</span><span>ค่าธรรมเนียม</span></div>
-      <div class="fee-row"><span>📍 0-10</span><span style="color:#38bdf8;font-weight:600">ฟรีเนียม 📍</span></div>
-      <div class="fee-row"><span>🔴 11-40</span><span style="color:#38bdf8;font-weight:600">1บาท</span></div>
-      <div class="fee-row"><span>🔴 41-60</span><span style="color:#38bdf8;font-weight:600">2บาท</span></div>
-      <div class="fee-row"><span>🔴 61-80</span><span style="color:#38bdf8;font-weight:600">3บาท</span></div>
-      <div class="fee-row"><span>🔴 80++</span><span style="color:#38bdf8;font-weight:600">5บาท</span></div>
+    <div class="card" style="margin-bottom: 14px;">
+      <div style="text-align: center; font-weight: 600; color: #facc15; margin-bottom: 10px;">🟡 วอเลตค่าธรรมเนียมตามนี้คับ 🟡</div>
+      <div class="fee-row" style="color: #94a3b8; font-size: 0.85rem;"><span>ยอดโอน</span><span>ค่าธรรมเนียม</span></div>
+      <div class="fee-row"><span>📍 0-10</span><span style="color: #38bdf8; font-weight: 600;">ฟรีเนียม 📍</span></div>
+      <div class="fee-row"><span>🔴 11-40</span><span style="color: #38bdf8; font-weight: 600;">1บาท</span></div>
+      <div class="fee-row"><span>🔴 41-60</span><span style="color: #38bdf8; font-weight: 600;">2บาท</span></div>
+      <div class="fee-row"><span>🔴 61-80</span><span style="color: #38bdf8; font-weight: 600;">3บาท</span></div>
+      <div class="fee-row"><span>🔴 80++</span><span style="color: #38bdf8; font-weight: 600;">5บาท</span></div>
     </div>
 
-    <div class="danger" style="text-align:center">⚠️<br>🔴 เช็คเลขบัญชีกลางก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴</div>
+    <div class="danger" style="text-align: center;">⚠️<br>🔴 เช็คเลขบัญชีกลางก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴</div>
 
-    <div style="text-align:center;margin-top:28px">
-      <div style="font-size:.75rem;letter-spacing:2px;color:#38bdf8;margin-bottom:8px">CREDIT</div>
-      <a href="https://facebook.com" target="_blank" class="card" style="display:block;color:#fff;text-decoration:none;margin-bottom:12px">https://facebook.com</a>
-      <div style="font-size:.75rem;color:#94a3b8">© NAWAT MIDDLEMAN</div>
+    <div style="text-align: center; margin-top: 28px;">
+      <div style="font-size: 0.75rem; letter-spacing: 2px; color: #38bdf8; margin-bottom: 8px;">CREDIT</div>
+      <a href="https://facebook.com" target="_blank" class="card" style="display: block; color: #fff; text-decoration: none; margin-bottom: 12px;">https://facebook.com</a>
+      <div style="font-size: 0.75rem; color: #94a3b8;">© NAWAT MIDDLEMAN</div>
     </div>
   </div>
 
   <div id="toast"></div>
   <script>
-    function tk(){
-      const n=new Date(),d=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],m=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-      document.getElementById('ct').textContent=n.toLocaleTimeString('th-TH',{hour12:false});
+    function tk() {
+      const n = new Date();
+      const d = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+      const m = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+      document.getElementById('ct').textContent = n.toLocaleTimeString('th-TH', { hour12: false });
+      document.getElementById('cd').textContent = `วัน${d[n.getDay()]}ที่ ${n.getDate()} ${m[n.getMonth()]} ${n.getFullYear() + 543}`;
+    }
+    setInterval(tk, 1000);
+    tk();
+    function st(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m;
+      t.className = 'show';
+      setTimeout(() => t.className = '', 2000);
+    }
+    function cp(id, m) { navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => st(m)); }
+    function cpTxt(txt, m) { navigator.clipboard.writeText(txt).then(() => st(m)); }
+  </script>
+</body>
+</html>
