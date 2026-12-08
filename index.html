@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OFFICIAL MIDDLEMAN - กฎกลาง</title>
+    <title>NAWAT - OFFICIAL MIDDLEMAN</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
         body {
             background-color: #070913;
-            background-image: linear-gradient(rgba(7, 9, 19, 0.78), rgba(7, 9, 19, 0.92)), url('IMG_2285.jpg');
+            background-image: linear-gradient(rgba(7, 9, 19, 0.75), rgba(7, 9, 19, 0.92)), url('IMG_2285.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -17,21 +17,21 @@
             padding-bottom: 50px;
         }
         nav {
-            position: sticky; top: 0; background: rgba(7, 9, 19, 0.85);
+            position: sticky; top: 0; background: rgba(7, 9, 19, 0.88);
             backdrop-filter: blur(10px); padding: 15px 20px;
             display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px solid #1e253d; z-index: 100;
         }
         .logo { color: #38bdf8; font-weight: 700; font-size: 1.1rem; }
-        .nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 12px; font-size: 0.85rem; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 10px; font-size: 0.82rem; }
         .container { max-width: 480px; margin: 0 auto; padding: 20px; }
-        .hero { text-align: center; padding: 30px 0; }
+        .hero { text-align: center; padding: 30px 0 20px; }
         .badge {
             display: inline-block; padding: 5px 15px; border-radius: 20px;
             border: 1px solid #0284c7; color: #38bdf8; font-size: 0.75rem; margin-bottom: 15px;
             background: rgba(2, 132, 199, 0.15);
         }
-        .hero h1 { font-size: 2.2rem; margin-bottom: 5px; letter-spacing: 2px; }
+        .hero h1 { font-size: 2.3rem; margin-bottom: 5px; letter-spacing: 2px; }
         .hero p { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 25px; }
         .clock-box {
             background: rgba(15, 23, 42, 0.85);
@@ -41,15 +41,37 @@
         .clock-label { color: #60a5fa; font-size: 0.85rem; }
         #clock { font-size: 2.5rem; font-weight: 700; margin: 5px 0; letter-spacing: 2px; }
         #date { color: #94a3b8; font-size: 0.85rem; }
-        .section-title { margin: 35px 0 15px; font-size: 1.2rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .section-title { margin: 35px 0 15px; font-size: 1.25rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
         .section-num { color: #38bdf8; }
         .card {
             background-color: rgba(15, 21, 38, 0.88); border: 1px solid #1e293b;
             border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+            font-size: 0.9rem; line-height: 1.6;
+        }
+        .sub-list { margin-top: 8px; padding-left: 10px; color: #e2e8f0; }
+        .ban-box {
+            background-color: rgba(42, 14, 19, 0.9); border: 1px solid #991b1b;
+            border-radius: 12px; padding: 14px 16px; margin: 15px 0 10px;
             font-size: 0.9rem; line-height: 1.5;
         }
+        .ban-title { color: #f87171; font-weight: 600; margin-bottom: 4px; }
+        .highlight-box {
+            background-color: rgba(42, 14, 19, 0.9); border: 1px solid #991b1b;
+            border-radius: 12px; padding: 14px; text-align: center;
+            font-weight: 600; margin-bottom: 10px; font-size: 0.95rem;
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .grid-card {
+            background-color: rgba(15, 21, 38, 0.88); border: 1px solid #1e293b;
+            border-radius: 12px; padding: 14px; text-align: center; font-weight: 600; font-size: 0.9rem;
+        }
+        .num-badge {
+            display: inline-block; background: #0284c7; color: #fff;
+            width: 22px; height: 22px; line-height: 22px; text-align: center;
+            border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-right: 8px;
+        }
         .btn-copy {
-            width: 100%; background-color: rgba(19, 28, 49, 0.9); color: #ffffff;
+            width: 100%; background-color: rgba(19, 28, 49, 0.92); color: #ffffff;
             border: 1px solid #2d3b59; border-radius: 10px; padding: 12px;
             font-size: 0.9rem; cursor: pointer; margin-bottom: 15px;
         }
@@ -59,189 +81,33 @@
             color: #34d399; text-align: center; padding: 12px;
             border-radius: 10px; font-weight: 600; margin-top: 15px;
         }
-        .warning-box {
-            background-color: rgba(42, 14, 19, 0.9); border: 1px solid #ef4444;
-            color: #fca5a5; text-align: center; padding: 15px;
-            border-radius: 12px; font-size: 0.85rem; margin-top: 20px;
-        }
-    </style>
-</head>
-<body>
-    <nav>
-        <div class="logo">⚡ NAWAT</div>
-        <div class="nav-links">
-            <a href="#rules">กฎกลาง</a>
-            <a href="#fee">ค่ากลาง</a>
-            <a href="#payment">ช่องทางโอน</a>
-        </div>
-    </nav>
-    <div class="container">
-        <div class="hero">
-            <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
-            <h1>🔥 NAWAT 🔥</h1>
-            <p>กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
-            <div class="clock-box">
-                <div class="clock-label">เวลาปัจจุบัน</div>
-                <div id="clock">00:00:00</div>
-                <div id="date">กำลังโหลดวันที่...</div>
-            </div>
-        </div>
-        <div id="rules" class="section-title"><span class="section-num">01</span> กฎกลาง</div>
-        <button class="btn-copy" onclick="copyText('all-rules', this)">📋 คัดลอกกฎทั้งหมด</button>
-        <div id="all-rules">
-            <div class="card">✅ ตั้งชื่อกลุ่มแล้วยก หัก 5 คนยก</div>
-            <div class="card">✅ ค้าน เรื่องละ 30 นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
-            <div class="card">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง 3 นาทีไม่ค้านโอน</div>
-            <div class="card">✅ ห้ามแก้ไขข้อความ ถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
-        </div>
-        <div id="fee" class="section-title"><span class="section-num">02</span> ค่ากลาง</div>
-        <div class="card" style="text-align: center; font-size: 1.2rem; font-weight: 700;">📍 ค่ากลาง 5 บาท 📍</div>
-        <div id="payment" class="section-title"><span class="section-num">03</span> ช่องทางโอน</div>
-        <div class="card">
-            <div style="color: #94a3b8; font-size: 0.85rem;">💳 TrueMoney Wallet</div>
-            <div class="account-num" id="wallet-num">0999999999</div>
-            <button class="btn-copy" style="margin-bottom:0;" onclick="copyText('wallet-num', this)">📋 คัดลอกเลข Wallet</button>
-        </div>
-        <div class="card">
-            <div style="color: #94a3b8; font-size: 0.85rem;">🏦 ธนาคารกรุงไทย (Krungthai)</div>
-            <div class="account-num" id="bank-num">1234567890</div>
-            <button class="btn-copy" style="margin-bottom:0;" onclick="copyText('bank-num', this)">📋 คัดลอกเลขบัญชีธนาคาร</button>
-        </div>
-        <div class="name-box">ชื่อบัญชี ✅ ชื่อ-นามสกุล ของคุณ ✅</div>
-        <div class="warning-box">⚠️ เช็คเลขบัญชีก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ</div>
-    </div>
-    <script>
-        function updateClock() {
-            const now = new Date();
-            document.getElementById('clock').innerText = now.toLocaleTimeString('th-TH', { hour12: false });
-            document.getElementById('date').innerText = now.toLocaleDateString('th-TH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-        function copyText(elementId, btnElement) {
-            const text = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                const originalText = btnElement.innerText;
-                btnElement.innerText = '✅ คัดลอกเรียบร้อยแล้ว!';
-                setTimeout(() => { btnElement.innerText = originalText; }, 2000);
-            });
-        }
-    </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OFFICIAL MIDDLEMAN - NAWAT</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
-        body {
-            background-color: #070913;
-            background-image: linear-gradient(rgba(7, 9, 19, 0.78), rgba(7, 9, 19, 0.94)), url('IMG_2285.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: #ffffff;
-            padding-bottom: 50px;
-        }
-        nav {
-            position: sticky; top: 0; background: rgba(7, 9, 19, 0.9);
-            backdrop-filter: blur(10px); padding: 15px 16px;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid #1e253d; z-index: 100;
-        }
-        .logo { color: #38bdf8; font-weight: 700; font-size: 1rem; }
-        .nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 10px; font-size: 0.8rem; }
-        .container { max-width: 480px; margin: 0 auto; padding: 20px 16px; }
-        .hero { text-align: center; padding: 25px 0 15px; }
-        .badge {
-            display: inline-block; padding: 5px 16px; border-radius: 20px;
-            border: 1px solid #0284c7; color: #38bdf8; font-size: 0.75rem; margin-bottom: 15px;
-            background: rgba(2, 132, 199, 0.15);
-        }
-        .hero h1 { font-size: 2.2rem; margin-bottom: 5px; letter-spacing: 2px; }
-        .hero p { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 25px; }
-        .clock-box {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid #1e3a8a; border-radius: 16px; padding: 20px;
-            box-shadow: 0 0 20px rgba(30, 58, 138, 0.4);
-        }
-        .clock-label { color: #60a5fa; font-size: 0.85rem; }
-        #clock { font-size: 2.5rem; font-weight: 700; margin: 5px 0; letter-spacing: 2px; }
-        #date { color: #94a3b8; font-size: 0.85rem; }
-        .section-title { margin: 35px 0 15px; font-size: 1.2rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-        .section-num { color: #38bdf8; }
-        .card {
-            background-color: rgba(15, 21, 38, 0.9); border: 1px solid #1e293b;
-            border-radius: 12px; padding: 13px 15px; margin-bottom: 9px;
-            font-size: 0.88rem; line-height: 1.5;
-        }
-        .btn-copy {
-            width: 100%; background-color: rgba(19, 28, 49, 0.95); color: #ffffff;
-            border: 1px solid #2d3b59; border-radius: 10px; padding: 12px;
-            font-size: 0.9rem; cursor: pointer; margin-bottom: 15px; font-weight: 600;
-        }
-        .ban-box {
-            background-color: rgba(42, 14, 19, 0.9); border: 1px solid #991b1b;
-            border-radius: 12px; padding: 14px; margin: 12px 0; font-size: 0.88rem; line-height: 1.6;
-        }
-        .ban-title { color: #f87171; font-weight: 600; margin-bottom: 4px; }
-        .highlight-red {
-            background-color: rgba(42, 14, 19, 0.9); border: 1px solid #7f1d1d;
-            border-radius: 12px; padding: 13px; text-align: center; font-weight: 600;
-            font-size: 0.9rem; margin-bottom: 10px;
-        }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-        .grid-item {
-            background-color: rgba(15, 21, 38, 0.9); border: 1px solid #1e293b;
-            border-radius: 12px; padding: 12px; text-align: center; font-size: 0.88rem; font-weight: 600;
-        }
-        .check-item {
-            background-color: rgba(15, 21, 38, 0.9); border: 1px solid #1e293b;
-            border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
-            font-size: 0.88rem; line-height: 1.5; display: flex; gap: 10px; align-items: flex-start;
-        }
-        .num-badge {
-            background-color: #0284c7; color: #fff; font-size: 0.75rem; font-weight: 700;
-            min-width: 22px; height: 22px; border-radius: 6px;
-            display: flex; align-items: center; justify-content: center; margin-top: 2px;
-        }
-        .account-num { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; margin: 6px 0 12px; color: #f8fafc; }
-        .name-box {
-            background-color: rgba(6, 44, 30, 0.9); border: 1px solid #10b981;
-            color: #34d399; text-align: center; padding: 12px;
-            border-radius: 10px; font-weight: 600; margin-top: 12px; font-size: 0.9rem;
-        }
+        .note-text { text-align: center; color: #f8fafc; font-size: 0.9rem; margin: 15px 0 10px; }
         .fee-table {
             background-color: rgba(15, 21, 38, 0.9); border: 1px solid #1e293b;
-            border-radius: 14px; padding: 16px; margin-top: 15px;
+            border-radius: 14px; padding: 18px; margin-top: 20px;
         }
-        .fee-header { text-align: center; font-weight: 600; margin-bottom: 12px; font-size: 0.95rem; }
+        .fee-header { text-align: center; font-weight: 600; font-size: 1rem; margin-bottom: 15px; color: #fbbf24; }
         .fee-row {
-            display: flex; justify-content: space-between; padding: 10px 8px;
-            border-bottom: 1px solid #1e293b; font-size: 0.88rem;
+            display: flex; justify-content: space-between; padding: 10px 0;
+            border-bottom: 1px solid #1e293b; font-size: 0.9rem;
         }
         .fee-row:last-child { border-bottom: none; }
         .fee-val { color: #38bdf8; font-weight: 600; }
         .warning-box {
-            background-color: rgba(42, 14, 19, 0.9); border: 1px solid #ef4444;
+            background-color: rgba(42, 14, 19, 0.92); border: 1px solid #ef4444;
             color: #fca5a5; text-align: center; padding: 15px;
-            border-radius: 12px; font-size: 0.85rem; margin-top: 18px; line-height: 1.5;
+            border-radius: 12px; font-size: 0.85rem; margin-top: 20px; line-height: 1.5;
         }
-        .credit-box { text-align: center; margin-top: 25px; }
-        .credit-label { color: #38bdf8; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 8px; }
+        .credit-section { text-align: center; margin-top: 30px; }
+        .credit-label { color: #38bdf8; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 10px; font-weight: 600; }
         .credit-link {
-            display: block; background-color: rgba(15, 21, 38, 0.9); border: 1px solid #1e293b;
-            color: #cbd5e1; text-decoration: none; padding: 12px; border-radius: 10px; font-size: 0.88rem;
+            display: block; background: rgba(15, 21, 38, 0.9); border: 1px solid #1e293b;
+            color: #ffffff; text-decoration: none; padding: 14px; border-radius: 12px; font-size: 0.9rem;
         }
-        .footer { text-align: center; color: #64748b; font-size: 0.75rem; margin-top: 20px; }
+        .footer { text-align: center; color: #64748b; font-size: 0.75rem; margin-top: 25px; }
     </style>
 </head>
 <body>
-
     <nav>
         <div class="logo">⚡ NAWAT</div>
         <div class="nav-links">
@@ -274,8 +140,8 @@
             <div class="card">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้น‼️</div>
             <div class="card">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
             <div class="card">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
-            <div class="card">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น‼️</div>
-            <div class="card">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น‼️</div>
+            <div class="card">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ‼️</div>
+            <div class="card">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ‼️</div>
             <div class="card">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
             <div class="card">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปรับแพ้</div>
             <div class="card">✅ ค้านละเช็คไม่ได้❌</div>
@@ -285,12 +151,14 @@
             <div class="card">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div>
             <div class="card">✅ สร้างผิดไม่หัก</div>
             <div class="card">
-                ✅ ย้อนทีนับ<br>
-                🍒 ย้อนติดประวัติเฟส<br>
-                🍒 ย้อนติดสลิป<br>
-                🍒 ย้อนติดแชท<br>
-                🍒 อัดช็อตยิง<br>
-                🍒 อัดคลิปปัดเกมเข้าเพสโตและอัดช็อตยิง
+                ✅ ย้อนทีนับ
+                <div class="sub-list">
+                    🍒 ย้อนติดประวัติเฟส<br>
+                    🍒 ย้อนติดสลิป<br>
+                    🍒 ย้อนติดแชท<br>
+                    🍒 อัดช็อตยิง<br>
+                    🍒 อัดคลิปปัดเกมเข้าเพสโตและอัดช็อตยิง
+                </div>
             </div>
         </div>
 
@@ -298,21 +166,19 @@
             <div class="ban-title">กฎห้าม 📌</div>
             ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5
         </div>
-
-        <div class="highlight-red">👉 ค่ากลางหัก5วินทุกกรณี 👈</div>
-
+        <div class="highlight-box">👈 ค่ากลางหัก5วินทุกกรณี 👉</div>
         <div class="grid-2">
-            <div class="grid-item">ไม่ปักไม่นับ 📌</div>
-            <div class="grid-item">จบค้านทันที ✅</div>
+            <div class="grid-card">ไม่ปักไม่นับ 📌</div>
+            <div class="grid-card">จบค้านทันที ✅</div>
         </div>
 
         <div id="check" class="section-title"><span class="section-num">03</span> กฎการเช็ค</div>
-        <button class="btn-copy" onclick="copyText('all-checks', this)">📋 คัดลอกกฎการเช็ค</button>
-
-        <div id="all-checks">
-            <div class="check-item"><span class="num-badge">1</span><div>คนค้านเริ่มโทร คนโดนเช็คต้องแชร์ต่อภายใน 2 นาทีไม่แชร์ปรับแพ้</div></div>
-            <div class="check-item"><span class="num-badge">2</span><div>จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น(ไม่พิมพ์ไม่ปรับ)</div></div>
-            <div class="check-item"><span class="num-badge">3</span><div>คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</div></div>
-            <div class="check-item"><span class="num-badge">4</span><div>คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</div></div>
-            <div class="check-item"><span class="num-badge">5</span><div>จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</div></div>
-            <div class="check-item"><span class="num-badge">6</span><div>จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</div></div>
+        <button class="btn-copy" onclick="copyText('check-rules', this)">📋 คัดลอกกฎการเช็ค</button>
+        <div id="check-rules">
+            <div class="card"><span class="num-badge">1</span>คนค้านเริ่มโทร คนโดนเช็คต้องแชร์ต่อภายใน 2 นาทีไม่แชร์ปรับแพ้</div>
+            <div class="card"><span class="num-badge">2</span>จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น(ไม่พิมพ์ไม่ปรับ)</div>
+            <div class="card"><span class="num-badge">3</span>คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</div>
+            <div class="card"><span class="num-badge">4</span>คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</div>
+            <div class="card"><span class="num-badge">5</span>จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</div>
+            <div class="card"><span class="num-badge">6</span>จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</div>
+            <div class="card"><span class="num-badge">7</span>เช็ค เฟส เว็บพนัน ไลน์ เมสเซนเจอร์ เยเนติส</div>
